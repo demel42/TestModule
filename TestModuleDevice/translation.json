@@ -14,6 +14,15 @@
 
 			"Reset update": "Update-Status zurücksetzen",
 
+			"Yes/No": "Ja/Nein",
+			"Mode": "Modus",
+			"State": "Zustand",
+			"Switch": "Schalter",
+			"Last update": "Letzte Aktualisierung",
+			"Level": "Füllstand",
+			"Selectable mode": "Wählbarer Modus",
+			"Variable \"Selectable mode\" with action": "Variable \"Wählbarer Modus\" mit Aktion",
+
 			"__end__": ""
 		}
 	}

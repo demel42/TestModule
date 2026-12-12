@@ -4,6 +4,14 @@
 			"No": "Nein",
 			"Yes": "Ja",
 
+			"Automatic": "Automatik",
+			"Manual": "Manuell",
+			"Off": "Aus",
+
+			"Low": "Niedrig",
+			"Medium": "Mittel",
+			"High": "Hoch",
+
 			"__end__": ""
 		}
 	}

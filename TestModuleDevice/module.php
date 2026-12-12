@@ -27,6 +27,8 @@ class TestModuleDevice extends IPSModule
         parent::Create();
 
         $this->RegisterPropertyBoolean('module_disable', false);
+        $this->RegisterPresentationProperty();
+        $this->RegisterPropertyBoolean('with_action', true);
 
         $this->RegisterAttributeString('UpdateInfo', json_encode([]));
         $this->RegisterAttributeString('ModuleStats', json_encode([]));
@@ -78,6 +80,21 @@ class TestModuleDevice extends IPSModule
         // Maintain Variables
         $vpos = 0;
 
+        // Testvariablen: eigenes Profil mit/ohne Aktion, Standardprofile
+        $this->CommonMaintainVariable('YesNo', $this->Translate('Yes/No'), VARIABLETYPE_BOOLEAN, 'TestModule.YesNo', $vpos++, true, true);
+        $this->MaintainAction('YesNo', true);
+        $this->CommonMaintainVariable('Mode', $this->Translate('Mode'), VARIABLETYPE_INTEGER, 'TestModule.Mode', $vpos++, true, true);
+        $this->MaintainAction('Mode', true);
+        $this->CommonMaintainVariable('State', $this->Translate('State'), VARIABLETYPE_INTEGER, 'TestModule.Mode', $vpos++, true, false);
+        $this->CommonMaintainVariable('Switch', $this->Translate('Switch'), VARIABLETYPE_BOOLEAN, '~Switch', $vpos++, true, true);
+        $this->MaintainAction('Switch', true);
+        $this->CommonMaintainVariable('Level', $this->Translate('Level'), VARIABLETYPE_FLOAT, 'TestModule.Level', $vpos++, true, false);
+        // Aktion per Eigenschaft abschaltbar: Darstellung muss mitwechseln
+        $with_action = $this->ReadPropertyBoolean('with_action');
+        $this->CommonMaintainVariable('Selectable', $this->Translate('Selectable mode'), VARIABLETYPE_INTEGER, 'TestModule.Mode', $vpos++, true, $with_action);
+        $this->MaintainAction('Selectable', $with_action);
+        $this->CommonMaintainVariable('LastUpdate', $this->Translate('Last update'), VARIABLETYPE_INTEGER, '~UnixTimestamp', $vpos++, true, false);
+
         $module_disable = $this->ReadPropertyBoolean('module_disable');
         if ($module_disable) {
             $this->SetStatus(IS_INACTIVE);
@@ -102,6 +119,14 @@ class TestModuleDevice extends IPSModule
             'type'    => 'CheckBox',
             'name'    => 'module_disable',
             'caption' => 'Disable instance'
+        ];
+
+        $formElements[] = $this->GetPresentationFormItem();
+
+        $formElements[] = [
+            'type'    => 'CheckBox',
+            'name'    => 'with_action',
+            'caption' => 'Variable "Selectable mode" with action',
         ];
 
         return $formElements;
@@ -156,6 +181,14 @@ class TestModuleDevice extends IPSModule
 
         $r = false;
         switch ($ident) {
+            case 'YesNo':
+            case 'Mode':
+            case 'Switch':
+            case 'Selectable':
+                $r = true;
+                $this->SetValue('State', $ident == 'Mode' ? (int) $value : $this->GetValue('State'));
+                $this->SetValue('LastUpdate', time());
+                break;
             default:
                 $this->SendDebug(__FUNCTION__, 'invalid ident ' . $ident, 0);
                 break;

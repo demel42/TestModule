@@ -1,5 +1,11 @@
 # Versions-Historie
 
+- 1.5 @ 13.12.2026 13:04
+  - Neu: Erprobung von Darstellungen statt Variablenprofilen (ab Symcon 9.0), wählbar per Instanz-Eigenschaft; Testvariablen mit eigenen und Standard-Variablenprofilen, mit und ohne Aktion, Float-Profil mit Schwellwerten und Icons, Variable mit per Eigenschaft abschaltbarer Aktion
+  - interne Änderungen: Definition der Variablenprofile in ModuleVarProfile()
+  - update submodule CommonStubs
+    - Darstellungen statt Variablenprofilen: `RegisterPresentationProperty()`, `UsePresentation()`, `GetPresentationFormItem()`, `CommonMaintainVariable()`, `VarProfile2Presentation()`
+
 - 1.4 @ 12.12.2026 16:11
   - interne Änderungen: CHANGELOG aus README ausgelagert, GitHub-Action entfernt
   - update submodule CommonStubs

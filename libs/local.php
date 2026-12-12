@@ -29,16 +29,92 @@ trait TestModuleLocalLib
         return $class;
     }
 
+    // Definition der eigenen Variablenprofile; false, wenn unbekannt
+    private function ModuleVarProfile(string $ident)
+    {
+        switch ($ident) {
+            case 'TestModule.YesNo':
+                $associations = [
+                    ['Wert' => false, 'Name' => $this->Translate('No'), 'Farbe' => -1],
+                    ['Wert' => true, 'Name' => $this->Translate('Yes'), 'Farbe' => -1],
+                ];
+                $def = [
+                    'varType'      => VARIABLETYPE_BOOLEAN,
+                    'suffix'       => '',
+                    'min'          => 0,
+                    'max'          => 0,
+                    'stepSize'     => 0,
+                    'digits'       => 0,
+                    'icon'         => '',
+                    'associations' => $associations,
+                ];
+                break;
+            case 'TestModule.Mode':
+                $associations = [
+                    ['Wert' => 0, 'Name' => $this->Translate('Automatic'), 'Farbe' => -1],
+                    ['Wert' => 1, 'Name' => $this->Translate('Manual'), 'Farbe' => -1],
+                    ['Wert' => 2, 'Name' => $this->Translate('Off'), 'Farbe' => 0xFF0000],
+                ];
+                $def = [
+                    'varType'      => VARIABLETYPE_INTEGER,
+                    'suffix'       => '',
+                    'min'          => 0,
+                    'max'          => 2,
+                    'stepSize'     => 0,
+                    'digits'       => 0,
+                    'icon'         => '',
+                    'associations' => $associations,
+                ];
+                break;
+            case 'TestModule.Level':
+                // Schwellwerte mit (klassischen) Icons
+                $associations = [
+                    ['Wert' => 0, 'Name' => $this->Translate('Low'), 'Icon' => 'Warning', 'Farbe' => 0xFF0000],
+                    ['Wert' => 20, 'Name' => $this->Translate('Medium'), 'Icon' => '', 'Farbe' => 0xFFA500],
+                    ['Wert' => 80, 'Name' => $this->Translate('High'), 'Icon' => 'Ok', 'Farbe' => 0x00C000],
+                ];
+                $def = [
+                    'varType'      => VARIABLETYPE_FLOAT,
+                    'suffix'       => ' %',
+                    'min'          => 0,
+                    'max'          => 100,
+                    'stepSize'     => 0,
+                    'digits'       => 1,
+                    'icon'         => 'Gauge',
+                    'associations' => $associations,
+                ];
+                break;
+            default:
+                $def = false;
+                break;
+        }
+        return $def;
+    }
+
     private function InstallVarProfiles(bool $reInstall = false)
     {
         if ($reInstall) {
             $this->SendDebug(__FUNCTION__, 'reInstall=' . $this->bool2str($reInstall), 0);
         }
 
-        $associations = [
-            ['Wert' => false, 'Name' => $this->Translate('No'), 'Farbe' => -1],
-            ['Wert' => true, 'Name' => $this->Translate('Yes'), 'Farbe' => -1],
+        $idents = [
+            'TestModule.YesNo',
+            'TestModule.Mode',
+            'TestModule.Level',
         ];
-        $this->CreateVarProfile('TestModule.YesNo', VARIABLETYPE_BOOLEAN, '', 0, 0, 0, 0, '', $associations, $reInstall);
+        foreach ($idents as $ident) {
+            $def = $this->ModuleVarProfile($ident);
+            $this->CreateVarProfile($ident, $def['varType'], $def['suffix'], $def['min'], $def['max'], $def['stepSize'], $def['digits'], $def['icon'], $def['associations'], $reInstall);
+        }
+    }
+
+    // modulspezifische Darstellung; null = keine eigene Regel (Legacy-Profil)
+    private function ModuleMaintainVariable(string $ident, string $profile, bool $withAction)
+    {
+        $def = $this->ModuleVarProfile($profile);
+        if ($def != false) {
+            return $this->VarProfile2Presentation($def, $withAction);
+        }
+        return null;
     }
 }

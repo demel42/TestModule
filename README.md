@@ -16,6 +16,16 @@
 
 ## 1. Funktionsumfang
 
+Rumpfmodul ohne eigene Funktion; dient als Testträger.
+
+Aktuell: Erprobung von Darstellungen (ab Symcon 9.0) als Alternative zu Variablenprofilen.
+- Die Instanz-Eigenschaft _Darstellungen statt Variablenprofilen verwenden_ legt fest, ob die Variablen wie bisher ein Variablenprofil (in der Darstellung „Legacy-Profil“) oder eine Darstellung erhalten. Unterhalb von Symcon 9.0 wird die Eigenschaft nicht angezeigt; es bleibt bei Variablenprofilen.
+- Eigene Variablenprofile mit Werte-Zuordnungen werden umgesetzt: Variablen mit Aktion erhalten die Darstellung _Aufzählung_, Variablen ohne Aktion die Darstellung _Wertanzeige_ (Integer/Float mit Intervallen, Boolean/String mit Optionen; Farben als Schriftfarbe).
+- Schwellwerte (z. B. Float-Profil mit Werten ab 0, 20, 80) werden zu Intervallen vom jeweiligen Wert bis vor den nächsten; Icons der Zuordnungen werden übernommen (die Kachel-Visualisierung setzt klassische Icon-Namen wie `Warning` oder `Ok` selbst um).
+- Wird die Aktion einer Variablen ab- oder zugeschaltet, wechselt die Darstellung mit (Variable _Wählbarer Modus_).
+- Variablen mit Standardprofilen (z. B. `~Switch`, `~UnixTimestamp`) behalten ihr Profil.
+- Lehnt Symcon eine Darstellung ab, wird eine Warnung protokolliert und die Variable erhält das Variablenprofil.
+
 ## 2. Voraussetzungen
 
 - IP-Symcon ab Version 6.0
@@ -33,6 +43,18 @@ Alternativ kann das Modul über [Module Control](https://www.symcon.de/service/d
 
 alle Funktionen sind über _RequestAction_ der jew. Variablen ansteuerbar
 
+### Variablen
+
+| Ident      | Bezeichnung           | Typ     | Variablenprofil  | Aktion |
+| :--------- | :-------------------- | :------ | :--------------- | :----- |
+| YesNo      | Ja/Nein               | boolean | TestModule.YesNo | ja     |
+| Mode       | Modus                 | integer | TestModule.Mode  | ja     |
+| State      | Zustand               | integer | TestModule.Mode  | nein   |
+| Switch     | Schalter              | boolean | ~Switch          | ja     |
+| Level      | Füllstand             | float   | TestModule.Level | nein   |
+| Selectable | Wählbarer Modus       | integer | TestModule.Mode  | per Eigenschaft |
+| LastUpdate | Letzte Aktualisierung | integer | ~UnixTimestamp   | nein   |
+
 ## 5. Konfiguration
 
 ### TestModule Device
@@ -42,6 +64,8 @@ alle Funktionen sind über _RequestAction_ der jew. Variablen ansteuerbar
 | Eigenschaft               | Typ      | Standardwert | Beschreibung |
 | :------------------------ | :------  | :----------- | :----------- |
 | Instanz deaktivieren      | boolean  | false        | Instanz temporär deaktivieren |
+| Darstellungen statt Variablenprofilen verwenden | boolean | false | ab Symcon 9.0: Darstellungen statt Variablenprofilen |
+| Variable "Wählbarer Modus" mit Aktion | boolean | true | Variable _Wählbarer Modus_ bedienbar oder nur Anzeige |
 |                           |          |              | |
 
 #### Aktionen
@@ -53,9 +77,11 @@ alle Funktionen sind über _RequestAction_ der jew. Variablen ansteuerbar
 
 Es werden folgende Variablenprofile angelegt:
 * Boolean<br>
+TestModule.YesNo
 * Integer<br>
+TestModule.Mode
 * Float<br>
-* String<br>
+TestModule.Level
 
 ## 6. Anhang
 
