@@ -1,0 +1,27 @@
+# Versions-Historie
+
+- 1.4 @ 12.12.2026 16:11
+  - interne Änderungen: CHANGELOG aus README ausgelagert, GitHub-Action entfernt
+  - update submodule CommonStubs
+    - Korrekturen für veralteten PHP-Code
+    - `UnregisterHook()`, `CleanupHook()`, `UnregisterOAuth()`, `CleanupOAuth()`
+    - `GetOAuthState()`, `CheckOAuthState()`, `ClearOAuthState()`
+    - `MaskSecrets()` inkl. optionaler unmaskierter Ausgabe
+    - `ClearModuleStats()`, `msec2str()`, `GetModuleInfo()`, `RegexpPattern()`
+    - Submodul `.style` in CommonStubs entfernt
+
+- 1.3 @ 06.02.2024 09:46
+  - Verbesserung: Angleichung interner Bibliotheken anlässlich IPS 7
+  - update submodule CommonStubs
+
+- 1.2 @ 03.11.2023 11:06
+  - update submodule CommonStubs
+
+- 1.1 @ 25.05.2022 17:29
+  - interne Funktionen sind nun entweder private oder nur noch via IPS_RequestAction() erreichbar
+
+- 1.0.2 @ 27.04.2022 16:41
+  - Überlagerung von Translate und Aufteilung von locale.json in 3 translation.json (Modul, libs und CommonStubs)
+
+- 1.0.1 @ 19.04.2022 07:55
+  - Initiale Version
