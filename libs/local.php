@@ -84,6 +84,69 @@ trait TestModuleLocalLib
                     'associations' => $associations,
                 ];
                 break;
+            case 'TestModule.Percent':
+                // wie OpenSprinkler.WateringLevel: 0 leer, ab 1 mit '%'
+                $def = [
+                    'varType'      => VARIABLETYPE_INTEGER,
+                    'suffix'       => '',
+                    'min'          => 0,
+                    'max'          => 250,
+                    'stepSize'     => 0,
+                    'digits'       => 0,
+                    'icon'         => '',
+                    'associations' => [
+                        ['Wert' => 1, 'Name' => '%d%%', 'Farbe' => -1],
+                    ],
+                ];
+                break;
+            case 'TestModule.Quality':
+                // wie Dyson/Netatmo: Zahl mit Farbe je Schwelle, Suffix aus dem Profil
+                $def = [
+                    'varType'      => VARIABLETYPE_INTEGER,
+                    'suffix'       => ' µg/m³',
+                    'min'          => 0,
+                    'max'          => 0,
+                    'stepSize'     => 0,
+                    'digits'       => 0,
+                    'icon'         => '',
+                    'associations' => [
+                        ['Wert' => 0, 'Name' => '%d', 'Farbe' => 0x228B22],
+                        ['Wert' => 36, 'Name' => '%d', 'Farbe' => 0xFFA500],
+                        ['Wert' => 54, 'Name' => '%d', 'Farbe' => 0xFF0000],
+                    ],
+                ];
+                break;
+            case 'TestModule.Days':
+                // wie OpenSprinkler.SummaryDays: 0 als Text, ab 1 die Zahl
+                $def = [
+                    'varType'      => VARIABLETYPE_INTEGER,
+                    'suffix'       => '',
+                    'min'          => 0,
+                    'max'          => 90,
+                    'stepSize'     => 1,
+                    'digits'       => 0,
+                    'icon'         => '',
+                    'associations' => [
+                        ['Wert' => 0, 'Name' => $this->Translate('today only'), 'Farbe' => -1],
+                        ['Wert' => 1, 'Name' => '%d', 'Farbe' => -1],
+                    ],
+                ];
+                break;
+            case 'TestModule.Energy':
+                // wie MieleAtHome: Float mit Einheit im Platzhalter
+                $def = [
+                    'varType'      => VARIABLETYPE_FLOAT,
+                    'suffix'       => '',
+                    'min'          => 0,
+                    'max'          => 0,
+                    'stepSize'     => 0,
+                    'digits'       => 1,
+                    'icon'         => '',
+                    'associations' => [
+                        ['Wert' => 0.1, 'Name' => '%.1f kWh', 'Farbe' => -1],
+                    ],
+                ];
+                break;
             default:
                 $def = false;
                 break;
@@ -101,6 +164,10 @@ trait TestModuleLocalLib
             'TestModule.YesNo',
             'TestModule.Mode',
             'TestModule.Level',
+            'TestModule.Percent',
+            'TestModule.Quality',
+            'TestModule.Days',
+            'TestModule.Energy',
         ];
         foreach ($idents as $ident) {
             $def = $this->ModuleVarProfile($ident);

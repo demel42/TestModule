@@ -21,6 +21,12 @@
 			"Last update": "Letzte Aktualisierung",
 			"Level": "Füllstand",
 			"Selectable mode": "Wählbarer Modus",
+			"Percent": "Prozent",
+			"Percent with action": "Prozent mit Aktion",
+			"Air quality": "Luftqualität",
+			"Days": "Tage",
+			"Energy": "Energie",
+			"today only": "nur heute",
 			"Variable \"Selectable mode\" with action": "Variable \"Wählbarer Modus\" mit Aktion",
 
 			"__end__": ""

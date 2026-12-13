@@ -93,6 +93,13 @@ class TestModuleDevice extends IPSModule
         $with_action = $this->ReadPropertyBoolean('with_action');
         $this->CommonMaintainVariable('Selectable', $this->Translate('Selectable mode'), VARIABLETYPE_INTEGER, 'TestModule.Mode', $vpos++, true, $with_action);
         $this->MaintainAction('Selectable', $with_action);
+        // Platzhalter in Zuordnungen
+        $this->CommonMaintainVariable('Percent', $this->Translate('Percent'), VARIABLETYPE_INTEGER, 'TestModule.Percent', $vpos++, true, false);
+        $this->CommonMaintainVariable('PercentAction', $this->Translate('Percent with action'), VARIABLETYPE_INTEGER, 'TestModule.Percent', $vpos++, true, true);
+        $this->MaintainAction('PercentAction', true);
+        $this->CommonMaintainVariable('Quality', $this->Translate('Air quality'), VARIABLETYPE_INTEGER, 'TestModule.Quality', $vpos++, true, false);
+        $this->CommonMaintainVariable('Days', $this->Translate('Days'), VARIABLETYPE_INTEGER, 'TestModule.Days', $vpos++, true, false);
+        $this->CommonMaintainVariable('Energy', $this->Translate('Energy'), VARIABLETYPE_FLOAT, 'TestModule.Energy', $vpos++, true, false);
         $this->CommonMaintainVariable('LastUpdate', $this->Translate('Last update'), VARIABLETYPE_INTEGER, '~UnixTimestamp', $vpos++, true, false);
 
         $module_disable = $this->ReadPropertyBoolean('module_disable');
@@ -185,6 +192,7 @@ class TestModuleDevice extends IPSModule
             case 'Mode':
             case 'Switch':
             case 'Selectable':
+            case 'PercentAction':
                 $r = true;
                 $this->SetValue('State', $ident == 'Mode' ? (int) $value : $this->GetValue('State'));
                 $this->SetValue('LastUpdate', time());

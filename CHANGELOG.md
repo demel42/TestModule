@@ -1,5 +1,10 @@
 # Versions-Historie
 
+- 1.6 @ 13.12.2026 14:23
+  - Neu: Testvariablen für Variablenprofile mit Platzhaltern in den Zuordnungen (Prozent mit/ohne Aktion, Luftqualität mit Farben je Schwelle, Tage, Energie)
+  - update submodule CommonStubs
+    - Darstellungen: Platzhalter in Zuordnungen (Wertanzeige bzw. Schieberegler mit Intervallen), Intervalle vollständig
+
 - 1.5 @ 13.12.2026 13:04
   - Neu: Erprobung von Darstellungen statt Variablenprofilen (ab Symcon 9.0), wählbar per Instanz-Eigenschaft; Testvariablen mit eigenen und Standard-Variablenprofilen, mit und ohne Aktion, Float-Profil mit Schwellwerten und Icons, Variable mit per Eigenschaft abschaltbarer Aktion
   - interne Änderungen: Definition der Variablenprofile in ModuleVarProfile()

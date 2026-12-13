@@ -22,6 +22,7 @@ Aktuell: Erprobung von Darstellungen (ab Symcon 9.0) als Alternative zu Variable
 - Die Instanz-Eigenschaft _Darstellungen statt Variablenprofilen verwenden_ legt fest, ob die Variablen wie bisher ein Variablenprofil (in der Darstellung „Legacy-Profil“) oder eine Darstellung erhalten. Unterhalb von Symcon 9.0 wird die Eigenschaft nicht angezeigt; es bleibt bei Variablenprofilen.
 - Eigene Variablenprofile mit Werte-Zuordnungen werden umgesetzt: Variablen mit Aktion erhalten die Darstellung _Aufzählung_, Variablen ohne Aktion die Darstellung _Wertanzeige_ (Integer/Float mit Intervallen, Boolean/String mit Optionen; Farben als Schriftfarbe).
 - Schwellwerte (z. B. Float-Profil mit Werten ab 0, 20, 80) werden zu Intervallen vom jeweiligen Wert bis vor den nächsten; Icons der Zuordnungen werden übernommen (die Kachel-Visualisierung setzt klassische Icon-Namen wie `Warning` oder `Ok` selbst um).
+- Platzhalter in den Namen der Zuordnungen (`%d`, `%d%%`, `%.1f kWh`) ersetzt eine Darstellung nicht; sie werden zu Intervallen ohne festen Text, mit Präfix/Suffix und Nachkommastellen aus dem Format. Unterhalb der ersten Zuordnung bleibt die Anzeige wie im Profil leer. Mit Aktion wird daraus ein _Schieberegler_ mit dem Bereich des Profils (Variablen _Prozent_, _Prozent mit Aktion_, _Luftqualität_, _Tage_, _Energie_).
 - Wird die Aktion einer Variablen ab- oder zugeschaltet, wechselt die Darstellung mit (Variable _Wählbarer Modus_).
 - Variablen mit Standardprofilen (z. B. `~Switch`, `~UnixTimestamp`) behalten ihr Profil.
 - Lehnt Symcon eine Darstellung ab, wird eine Warnung protokolliert und die Variable erhält das Variablenprofil.
@@ -53,6 +54,11 @@ alle Funktionen sind über _RequestAction_ der jew. Variablen ansteuerbar
 | Switch     | Schalter              | boolean | ~Switch          | ja     |
 | Level      | Füllstand             | float   | TestModule.Level | nein   |
 | Selectable | Wählbarer Modus       | integer | TestModule.Mode  | per Eigenschaft |
+| Percent    | Prozent               | integer | TestModule.Percent | nein |
+| PercentAction | Prozent mit Aktion | integer | TestModule.Percent | ja   |
+| Quality    | Luftqualität          | integer | TestModule.Quality | nein |
+| Days       | Tage                  | integer | TestModule.Days  | nein   |
+| Energy     | Energie               | float   | TestModule.Energy | nein  |
 | LastUpdate | Letzte Aktualisierung | integer | ~UnixTimestamp   | nein   |
 
 ## 5. Konfiguration
@@ -79,9 +85,9 @@ Es werden folgende Variablenprofile angelegt:
 * Boolean<br>
 TestModule.YesNo
 * Integer<br>
-TestModule.Mode
+TestModule.Mode, TestModule.Percent, TestModule.Quality, TestModule.Days
 * Float<br>
-TestModule.Level
+TestModule.Level, TestModule.Energy
 
 ## 6. Anhang
 
