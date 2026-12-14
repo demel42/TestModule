@@ -125,7 +125,7 @@ trait TestModuleLocalLib
                     'max'          => 90,
                     'stepSize'     => 1,
                     'digits'       => 0,
-                    'icon'         => '',
+                    'icon'         => 'Calendar',
                     'associations' => [
                         ['Wert' => 0, 'Name' => $this->Translate('today only'), 'Farbe' => -1],
                         ['Wert' => 1, 'Name' => '%d', 'Farbe' => -1],

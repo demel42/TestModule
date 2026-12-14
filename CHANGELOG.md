@@ -1,5 +1,8 @@
 # Versions-Historie
 
+- 1.6.1 @ 14.12.2026 11:33
+  - Änderung: Tage mit Symbol (Test, ob ein Modul-Update geänderte Darstellungen ohne „Übernehmen“ nachführt)
+
 - 1.6 @ 13.12.2026 14:23
   - Neu: Testvariablen für Variablenprofile mit Platzhaltern in den Zuordnungen (Prozent mit/ohne Aktion, Luftqualität mit Farben je Schwelle, Tage, Energie)
   - update submodule CommonStubs
