@@ -1,5 +1,11 @@
 # Versions-Historie
 
+- 1.6.2 @ 14.12.2026 11:54
+  - update submodule CommonStubs
+    - Darstellungen zur Laufzeit und ohne Zuordnungen: GetVarProfileDef(), UpdateVariablePresentation(), RefreshVariablePresentation(), VarProfile2SimplePresentation()
+    - Aufzählung: Profil-Suffix an den Texten
+    - IsNewInstance(); Darstellungen bei neuen Instanzen voreingestellt
+
 - 1.6.1 @ 14.12.2026 11:33
   - Änderung: Tage mit Symbol (Test, ob ein Modul-Update geänderte Darstellungen ohne „Übernehmen“ nachführt)
 
