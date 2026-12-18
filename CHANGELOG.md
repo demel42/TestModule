@@ -1,5 +1,13 @@
 # Versions-Historie
 
+- 1.7 @ 18.12.2026 15:20
+  - Neu: `Migrate()` (Voreinstellung `use_presentation` für bestehende Instanzen)
+  - Änderung: Konfigurationsformular: Panel „Protokollierung und Debug“ (Test mit `log_no_parent`/`collectApiCallStats`), Modul-Informationen und Ressourcenverbrauch im Experten-Bereich
+  - update submodule CommonStubs
+    - Formular: Panel „Protokollierung und Debug“, Modul-Informationen als Dialog und auch im Debug
+    - Darstellungen: negative Werte rot, Abstufung der Einheit, Dauer/Datenrate
+    - Vorgabe `use_presentation` nur noch über `Migrate()`, `IsNewInstance()` entfernt
+
 - 1.6.2 @ 14.12.2026 11:54
   - update submodule CommonStubs
     - Darstellungen zur Laufzeit und ohne Zuordnungen: GetVarProfileDef(), UpdateVariablePresentation(), RefreshVariablePresentation(), VarProfile2SimplePresentation()

@@ -70,9 +70,15 @@ alle Funktionen sind über _RequestAction_ der jew. Variablen ansteuerbar
 | Eigenschaft               | Typ      | Standardwert | Beschreibung |
 | :------------------------ | :------  | :----------- | :----------- |
 | Instanz deaktivieren      | boolean  | false        | Instanz temporär deaktivieren |
-| Darstellungen statt Variablenprofilen verwenden | boolean | false | ab Symcon 9.0: Darstellungen statt Variablenprofilen |
+| Darstellungen statt Variablenprofilen verwenden | boolean | _[1]_ | ab Symcon 9.0: Darstellungen statt Variablenprofilen |
 | Variable "Wählbarer Modus" mit Aktion | boolean | true | Variable _Wählbarer Modus_ bedienbar oder nur Anzeige |
 |                           |          |              | |
+| - Protokollierung und Debug - | |              | |
+| Meldung bei inaktivem Gateway | boolean | true      | Test des Panels |
+| Daten von API-Aufrufen sammeln | boolean | false    | Test des Panels |
+|                           |          |              | |
+
+_[1]_: Voreinstellung bei einer neu angelegten Instanz Darstellungen, bei bestehenden Instanzen (über `Migrate()`) weiterhin Variablenprofile.
 
 #### Aktionen
 
