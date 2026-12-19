@@ -1,5 +1,14 @@
 # Versions-Historie
 
+- 2.0 @ 19.12.2026 14:17
+  - Änderung: Umstellung auf die Basisklasse `IPSModuleStrict`
+    - die Statusvariablen sind schreibgeschützt, `SetValue()` aus eigenen Skripten ist nicht mehr möglich
+  - Änderung: Mindestversion Symcon 8.2
+  - interne Änderungen
+  - update submodule CommonStubs
+    - Darstellungen: Vorgabe für bestehende Instanzen nur noch über `Migrate()`
+    - Unterstützung von `IPSModuleStrict`
+
 - 1.7 @ 18.12.2026 15:20
   - Neu: `Migrate()` (Voreinstellung `use_presentation` für bestehende Instanzen)
   - Änderung: Konfigurationsformular: Panel „Protokollierung und Debug“ (Test mit `log_no_parent`/`collectApiCallStats`), Modul-Informationen und Ressourcenverbrauch im Experten-Bereich
