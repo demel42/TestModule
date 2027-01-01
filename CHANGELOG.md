@@ -1,5 +1,12 @@
 # Versions-Historie
 
+- 2.0.2 @ 01.01.2027 13:36
+  - update submodule CommonStubs
+    - Konstanten `OBJECTID_INVALID`/`OBJECTID_MIN`/`OBJECTID_MAX`, Stand der Umstellung in `Migrate()`
+    - Übersetzung: Schaltfläche „Update abschließen“
+    - nur noch IPSModuleStrict
+    - Fix: Maskierung in Debug-Ausgaben
+
 - 2.0.1 @ 26.12.2026 16:28
   - update submodule CommonStubs
     - Panel „Protokollierung und Debug“ mit Modul-Informationen/Ressourcenverbrauch, verdeckte Felder mit _einblenden_, Zuordnung des WebHooks prüfbar, Datenfluss-Helfer, Listen im Formular (Referenzen, Ressourcenverbrauch) 5 bis 20 Zeilen hoch
